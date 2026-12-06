@@ -1,0 +1,21 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables (rahasia)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
