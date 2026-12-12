@@ -2,46 +2,60 @@
 sidebar_position: 1
 ---
 
-# Tutorial Intro
+# Pengenalan Project — TAPAKE
 
-Let's discover **Docusaurus in less than 5 minutes**.
+> **Mata Kuliah:** Pemrograman Web Framework (Teknik Informatika — STMIK Bina Patria)  
+> **Dosen Pengampu:** Joni Rodito, S.Kom.
 
-## Getting Started
+**TAPAKE** adalah sistem informasi toko sepatu berbasis web yang berfungsi sebagai etalase digital untuk memusatkan informasi produk sepatu secara terstruktur dan mudah diakses.
 
-Get started by **creating a new site**.
+## Latar Belakang & Tujuan
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+Sebelumnya, informasi produk sepatu belum tersusun dalam satu pusat data, deskripsi produk belum konsisten, serta kategori **Sport** dan **Casual** belum terkelompokkan dengan rapi. TAPAKE hadir untuk memudahkan pelajar, mahasiswa, pekerja, penggemar olahraga, hingga masyarakat umum dalam menelusuri detail sepatu—mulai dari nama, merk, kategori, ukuran, warna, harga, foto, deskripsi, hingga informasi supplier.
 
-### What you'll need
+:::note Batasan Sistem (Scope)
+TAPAKE berfokus penuh sebagai **sistem informasi katalog produk**. Sistem ini tidak mencakup fitur login pelanggan, keranjang belanja, checkout, pembayaran online, pemesanan, maupun pengiriman.
+:::
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+## Cakupan Fitur & Status Pengembangan
 
-## Generate a new site
+Pengembangan TAPAKE dibagi ke dalam beberapa tahapan *sprint* dengan rincian fitur berikut:
 
-Generate a new Docusaurus site using the **classic template**.
+| Fitur | Kategori Prioritas | Deskripsi & Cakupan |
+| :--- | :--- | :--- |
+| **Beranda** | Must Have (MVP) | Menampilkan informasi umum TAPAKE serta sorotan produk terbaru dan unggulan |
+| **Kategori Produk** | Must Have (MVP) | Pengelompokan koleksi sepatu ke dalam dua kategori utama: **Sport** dan **Casual** |
+| **Daftar Produk** | Must Have (MVP) | Menampilkan katalog seluruh sepatu beserta foto, nama, dan harga |
+| **Detail Produk** | Must Have (MVP) | Menampilkan rincian lengkap meliputi ukuran (*size*), varian warna, deskripsi bahan, dan data supplier |
+| **Pencarian & Filter** | Should Have | Memudahkan pengguna mencari sepatu berdasarkan nama/merk serta memfilter kategori atau harga |
+| **Responsive Design** | Should Have | Tampilan antarmuka menyesuaikan layar laptop maupun perangkat mobile |
 
-The classic template will automatically be added to your project after you run the command:
+## Tech Stack yang Digunakan
+
+Untuk membangun dan menjalankan project TAPAKE di lingkungan pengembangan maupun produksi, tim menggunakan teknologi berikut:
+
+- **UI/UX Design:** Figma
+- **Frontend:** React
+- **Backend:** Express.js
+- **Database:** PostgreSQL
+- **DevOps & Repository:** GitHub (`Josjis_framework`)
+- **Testing:** Web & API Functional Testing
+
+## Tim Pengembang
+
+| Nama Anggota | Primary Role | Secondary Role |
+| :--- | :--- | :--- |
+| **Bagas** *(Leader)* | DevOps | Backend |
+| **Selfana** | Frontend | UI/UX |
+| **Desta** | Backend | Testing |
+| **Asri** | Database | DevOps |
+| **Nanda** | UI/UX | Frontend |
+| **Faqih** | Testing | Database |
+
+## Menjalankan Project di Lokal
+
+Clone repository project dan instal dependensi pada masing-masing direktori layanan:
 
 ```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+git clone [https://github.com/Bagasrestu48/Josjis_framework.git](https://github.com/Bagasrestu48/Josjis_framework.git)
+cd Josjis_framework
