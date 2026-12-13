@@ -1,13 +1,6 @@
 
-// TAPAKE - API sistem informasi katalog sepatu (PostgreSQL)
-// Publik : hanya baca (GET), tanpa login
-// Admin  : login username/password, lalu akses CRUD menggunakan JWT
-//
-// Install : npm install express cors pg bcryptjs jsonwebtoken
-// Buat file .env di folder yang sama dan isi DB_* serta JWT_SECRET.
-// Jalankan: node --env-file=.env index.js (Node.js 20.6+)
-
 require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
@@ -22,11 +15,15 @@ const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '1h';
 if (!JWT_SECRET) {
     console.warn('PERINGATAN: JWT_SECRET belum di-set. Login dan endpoint admin tidak dapat digunakan.');
 }
+
 if (!process.env.DB_PASSWORD) {
     console.warn('PERINGATAN: DB_PASSWORD belum di-set, koneksi database kemungkinan gagal.');
 }
 
-// Koneksi database TAPAKE
+// =====================================================
+// KONEKSI DATABASE TAPAKE
+// =====================================================
+
 const pool = new Pool({
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT) || 5432,
@@ -36,20 +33,27 @@ const pool = new Pool({
 });
 
 const SAMBUTAN = 'Selamat datang di TAPAKE, koleksi sepatu casual dan sport pilihan.';
+
 const INFO_TOKO = {
     tentang_kami: 'Selamat datang di TAPAKE, toko sepatu casual dan sport.',
     kontak: 'Silakan hubungi kami melalui halaman kontak TAPAKE.'
 };
+
+// =====================================================
+// MIDDLEWARE
+// =====================================================
 
 app.use(cors({
     origin: '*',
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning']
 }));
+
 app.use(express.json());
 
 // Alias alamat lama
 const ALAMAT_LAMA = ['/katalog', '/tentang-kami', '/kontak'];
+
 app.use((req, res, next) => {
     if (ALAMAT_LAMA.some((p) => req.path === p || req.path.startsWith(p + '/'))) {
         req.url = '/api' + req.url;
@@ -57,23 +61,35 @@ app.use((req, res, next) => {
     next();
 });
 
-const ok = (res, data, status = 200) => res.status(status).json({ success: true, data });
-const fail = (res, status, message) => res.status(status).json({ success: false, message });
-const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+const ok = (res, data, status = 200) =>
+    res.status(status).json({ success: true, data });
+
+const fail = (res, status, message) =>
+    res.status(status).json({ success: false, message });
+
+const wrap = (fn) =>
+    (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+
 const isId = (v) => /^\d+$/.test(v) && Number(v) <= 2147483647;
 
-const KOLOM_PUBLIK = 'id_sepatu, nama_produk, kategori, harga, ukuran, warna, gambar, deskripsi';
+const KOLOM_PUBLIK =
+    'id_sepatu, nama_produk, kategori, harga, ukuran, warna, gambar, deskripsi';
 
 // =====================================================
 // LOGIN ADMIN
-// Tabel admin_tapake harus memiliki kolom:
+// Tabel admin_tapake:
 // id_admin, username, password_hash
 // =====================================================
 
 app.post('/api/admin/login', wrap(async (req, res) => {
     const { username, password } = req.body || {};
 
-    if (typeof username !== 'string' || typeof password !== 'string' || !username.trim() || !password) {
+    if (
+        typeof username !== 'string' ||
+        typeof password !== 'string' ||
+        !username.trim() ||
+        !password
+    ) {
         return fail(res, 400, 'Username dan password wajib diisi.');
     }
 
@@ -93,14 +109,21 @@ app.post('/api/admin/login', wrap(async (req, res) => {
     }
 
     const admin = result.rows[0];
-    const passwordValid = await bcrypt.compare(password, admin.password_hash);
+
+    const passwordValid = await bcrypt.compare(
+        password,
+        admin.password_hash
+    );
 
     if (!passwordValid) {
         return fail(res, 401, 'Username atau password salah.');
     }
 
     const token = jwt.sign(
-        { id_admin: admin.id_admin, username: admin.username },
+        {
+            id_admin: admin.id_admin,
+            username: admin.username
+        },
         JWT_SECRET,
         { expiresIn: JWT_EXPIRES_IN }
     );
@@ -145,11 +168,59 @@ function adminOnly(req, res, next) {
 }
 
 // =====================================================
+// DASHBOARD ADMIN
+// =====================================================
+
+app.get('/api/admin/dashboard', adminOnly, wrap(async (req, res) => {
+
+    // Total seluruh sepatu
+    const totalSepatu = await pool.query(
+        'SELECT COUNT(*)::int AS total FROM sepatu'
+    );
+
+    // Total seluruh supplier
+    const totalSupplier = await pool.query(
+        'SELECT COUNT(*)::int AS total FROM supplier'
+    );
+
+    // Total kategori sepatu
+    const totalKategori = await pool.query(
+        'SELECT COUNT(DISTINCT kategori)::int AS total FROM sepatu'
+    );
+
+    // Jumlah sepatu berdasarkan kategori
+    const sepatuPerKategori = await pool.query(`
+        SELECT kategori, COUNT(*)::int AS jumlah
+        FROM sepatu
+        GROUP BY kategori
+        ORDER BY kategori
+    `);
+
+    // Lima sepatu terbaru
+    const sepatuTerbaru = await pool.query(`
+        SELECT id_sepatu, nama_produk, kategori, harga, gambar
+        FROM sepatu
+        ORDER BY id_sepatu DESC
+        LIMIT 5
+    `);
+
+    return ok(res, {
+        total_sepatu: totalSepatu.rows[0].total,
+        total_supplier: totalSupplier.rows[0].total,
+        total_kategori: totalKategori.rows[0].total,
+        sepatu_per_kategori: sepatuPerKategori.rows,
+        sepatu_terbaru: sepatuTerbaru.rows
+    });
+
+}));
+
+// =====================================================
 // VALIDASI DATA SEPATU
 // =====================================================
 
 function validasiSepatu(b, parsial = false) {
     const err = [];
+
     const teks = [
         ['nama_produk', 100],
         ['kategori', 50],
@@ -175,7 +246,11 @@ function validasiSepatu(b, parsial = false) {
         }
     }
 
-    if (b.id_supplier !== undefined && b.id_supplier !== null && !Number.isInteger(b.id_supplier)) {
+    if (
+        b.id_supplier !== undefined &&
+        b.id_supplier !== null &&
+        !Number.isInteger(b.id_supplier)
+    ) {
         err.push('id_supplier harus angka atau null');
     }
 
@@ -185,19 +260,24 @@ function validasiSepatu(b, parsial = false) {
 const RINGKASAN_KATEGORI = `
     SELECT kategori, COUNT(*)::int AS jumlah,
            (array_agg(gambar ORDER BY id_sepatu DESC))[1] AS gambar_sampul
-    FROM sepatu GROUP BY kategori ORDER BY kategori
+    FROM sepatu
+    GROUP BY kategori
+    ORDER BY kategori
 `;
 
 // =====================================================
-// ENDPOINT PUBLIK (READ-ONLY, TANPA LOGIN)
+// ENDPOINT PUBLIK (READ-ONLY)
 // =====================================================
 
 // BERANDA
-app.get(['/api/beranda'], wrap(async (req, res) => {
+app.get('/api/beranda', wrap(async (req, res) => {
     const kategori = (await pool.query(RINGKASAN_KATEGORI)).rows;
 
     const terbaru = (await pool.query(
-        `SELECT ${KOLOM_PUBLIK} FROM sepatu ORDER BY id_sepatu DESC LIMIT 8`
+        `SELECT ${KOLOM_PUBLIK}
+         FROM sepatu
+         ORDER BY id_sepatu DESC
+         LIMIT 8`
     )).rows;
 
     ok(res, {
@@ -221,7 +301,7 @@ app.get('/api/kontak', (req, res) =>
 // KATALOG
 // =====================================================
 
-// Halaman katalog: pilihan kategori
+// Pilihan kategori
 app.get('/api/katalog', wrap(async (req, res) => {
     ok(res, (await pool.query(RINGKASAN_KATEGORI)).rows);
 }));
@@ -229,6 +309,7 @@ app.get('/api/katalog', wrap(async (req, res) => {
 // Daftar sepatu berdasarkan kategori
 app.get('/api/katalog/:kategori', wrap(async (req, res) => {
     const { q, warna, harga_min, harga_max, urut } = req.query;
+
     const params = [req.params.kategori];
     const where = ['kategori ILIKE $1'];
 
@@ -239,8 +320,14 @@ app.get('/api/katalog/:kategori', wrap(async (req, res) => {
 
     if (q) add('nama_produk ILIKE $?', `%${q}%`);
     if (warna) add('warna ILIKE $?', `%${warna}%`);
-    if (harga_min && isId(harga_min)) add('harga >= $?', parseInt(harga_min));
-    if (harga_max && isId(harga_max)) add('harga <= $?', parseInt(harga_max));
+
+    if (harga_min && isId(harga_min)) {
+        add('harga >= $?', parseInt(harga_min));
+    }
+
+    if (harga_max && isId(harga_max)) {
+        add('harga <= $?', parseInt(harga_max));
+    }
 
     const urutan = {
         harga_asc: 'harga ASC',
@@ -312,7 +399,10 @@ app.get('/api/sepatu', wrap(async (req, res) => {
     const { kategori, q, warna, harga_min, harga_max, urut } = req.query;
 
     const page = Math.max(parseInt(req.query.page) || 1, 1);
-    const limit = Math.min(Math.max(parseInt(req.query.limit) || 12, 1), 100);
+    const limit = Math.min(
+        Math.max(parseInt(req.query.limit) || 12, 1),
+        100
+    );
 
     const where = [];
     const params = [];
@@ -325,10 +415,18 @@ app.get('/api/sepatu', wrap(async (req, res) => {
     if (kategori) add('kategori ILIKE $?', kategori);
     if (warna) add('warna ILIKE $?', `%${warna}%`);
     if (q) add('nama_produk ILIKE $?', `%${q}%`);
-    if (harga_min && isId(harga_min)) add('harga >= $?', parseInt(harga_min));
-    if (harga_max && isId(harga_max)) add('harga <= $?', parseInt(harga_max));
 
-    const clause = where.length ? 'WHERE ' + where.join(' AND ') : '';
+    if (harga_min && isId(harga_min)) {
+        add('harga >= $?', parseInt(harga_min));
+    }
+
+    if (harga_max && isId(harga_max)) {
+        add('harga <= $?', parseInt(harga_max));
+    }
+
+    const clause = where.length
+        ? 'WHERE ' + where.join(' AND ')
+        : '';
 
     const urutan = {
         harga_asc: 'harga ASC',
@@ -337,7 +435,8 @@ app.get('/api/sepatu', wrap(async (req, res) => {
     }[urut] || 'id_sepatu ASC';
 
     const total = (await pool.query(
-        `SELECT COUNT(*)::int AS n FROM sepatu ${clause}`,
+        `SELECT COUNT(*)::int AS n
+         FROM sepatu ${clause}`,
         params
     )).rows[0].n;
 
@@ -384,7 +483,6 @@ app.get('/api/sepatu/:id', wrap(async (req, res) => {
 
 // =====================================================
 // CRUD SEPATU (KHUSUS ADMIN)
-// Semua endpoint di bawah dilindungi adminOnly
 // =====================================================
 
 // READ: semua sepatu beserta nama supplier
@@ -427,6 +525,7 @@ app.post('/api/admin/sepatu', adminOnly, wrap(async (req, res) => {
         );
 
         ok(res, r.rows[0], 201);
+
     } catch (e) {
         if (e.code === '23503') {
             return fail(res, 400, 'id_supplier tidak ditemukan.');
@@ -479,6 +578,7 @@ app.put('/api/admin/sepatu/:id', adminOnly, wrap(async (req, res) => {
         );
 
         ok(res, r.rows[0]);
+
     } catch (e) {
         if (e.code === '23503') {
             return fail(res, 400, 'id_supplier tidak ditemukan.');
@@ -538,8 +638,16 @@ app.get('/api/admin/supplier/:id', adminOnly, wrap(async (req, res) => {
 app.post('/api/admin/supplier', adminOnly, wrap(async (req, res) => {
     const { nama_supplier, alamat, no_hp } = req.body;
 
-    if (!nama_supplier || typeof nama_supplier !== 'string' || nama_supplier.length > 100) {
-        return fail(res, 400, 'nama_supplier wajib diisi (maksimal 100 karakter).');
+    if (
+        !nama_supplier ||
+        typeof nama_supplier !== 'string' ||
+        nama_supplier.length > 100
+    ) {
+        return fail(
+            res,
+            400,
+            'nama_supplier wajib diisi (maksimal 100 karakter).'
+        );
     }
 
     if (no_hp && String(no_hp).length > 15) {
@@ -586,7 +694,12 @@ app.put('/api/admin/supplier/:id', adminOnly, wrap(async (req, res) => {
          SET nama_supplier=$1, alamat=$2, no_hp=$3
          WHERE id_supplier=$4
          RETURNING *`,
-        [n.nama_supplier, n.alamat ?? null, n.no_hp ?? null, lama.id_supplier]
+        [
+            n.nama_supplier,
+            n.alamat ?? null,
+            n.no_hp ?? null,
+            lama.id_supplier
+        ]
     );
 
     ok(res, r.rows[0]);
@@ -609,9 +722,14 @@ app.delete('/api/admin/supplier/:id', adminOnly, wrap(async (req, res) => {
         }
 
         ok(res, { pesan: 'Supplier berhasil dihapus.' });
+
     } catch (e) {
         if (e.code === '23503') {
-            return fail(res, 409, 'Supplier masih dipakai oleh sepatu. Ubah atau hapus sepatunya dulu.');
+            return fail(
+                res,
+                409,
+                'Supplier masih dipakai oleh sepatu. Ubah atau hapus sepatunya dulu.'
+            );
         }
         throw e;
     }
@@ -621,7 +739,9 @@ app.delete('/api/admin/supplier/:id', adminOnly, wrap(async (req, res) => {
 // 404 & ERROR HANDLER
 // =====================================================
 
-app.use((req, res) => fail(res, 404, 'Endpoint tidak ditemukan.'));
+app.use((req, res) => {
+    fail(res, 404, 'Endpoint tidak ditemukan.');
+});
 
 app.use((err, req, res, next) => {
     if (err.type === 'entity.parse.failed') {
@@ -631,6 +751,10 @@ app.use((err, req, res, next) => {
     console.error(err);
     fail(res, 500, 'Terjadi kesalahan pada server.');
 });
+
+// =====================================================
+// MENJALANKAN SERVER
+// =====================================================
 
 app.listen(port, () => {
     console.log(`API TAPAKE berjalan di http://localhost:${port}`);
