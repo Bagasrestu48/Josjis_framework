@@ -5,7 +5,7 @@ import styles from './styles.module.css';
 const FeatureList = [
   {
     title: 'Quotes',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
+    Svg: require('@site/static/img/ghost-boo.svg').default,
     description: (
       <>
         tuhan menciptakan perbedaan bukan penyimpangan
@@ -14,7 +14,7 @@ const FeatureList = [
   },
   {
     title: 'Tikus berdasi',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    Svg: require('@site/static/img/ghost-cool.svg').default,
     description: (
       <>
         Rakyat pintar sangat dibenci pemerintah 
@@ -23,7 +23,7 @@ const FeatureList = [
   },
   {
     title: 'Penyemangat hidup dengan slogan',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
+    Svg: require('@site/static/img/ghost-sleep.svg').default,
     description: (
       <>
         Visca barca Visca Catalunya

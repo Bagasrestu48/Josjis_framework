@@ -86,7 +86,7 @@ const config = {
         title: 'Josjis Framework',
         logo: {
           alt: 'Josjis Framework Logo',
-          src: 'img/logo.svg',
+          src: 'img/ghost-wave.svg',
         },
         items: [
           {
@@ -112,16 +112,16 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Docs',
+            title: 'Setelan cepat',
             items: [
               {
-                label: 'Tutorial / Intro',
+                label: 'Dalan pintas',
                 to: '/docs/intro',
               },
             ],
           },
           {
-            title: 'Manajemen Proyek',
+            title: 'Manajemen list',
             items: [
               {
                 label: 'Trello Kanban Board',
@@ -134,7 +134,7 @@ const config = {
             ],
           },
           {
-            title: 'More',
+            title: 'Lainnya',
             items: [
               {
                 label: 'Blog',
@@ -147,7 +147,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Josjis Framework. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Josjis Framework. Built custom with Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,
