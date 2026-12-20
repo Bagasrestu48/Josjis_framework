@@ -70,45 +70,47 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 **Penanggung jawab:** Bagas 
 
+<Gambar job="devops" file="instalasi tools.png" />
+
+**Gambar 1. Foto Instalasi tools**
+
+> **Keterangan:** Menginstall node js, git, dan docusaurus
+
+<Gambar job="devops" file="repo.png" />
+
+**Gambar 2. Foto repository**
+
+> **Keterangan:** Bikin repository di github 
+
+<Gambar job="devops" file="docu ke github.png" />
+
+**Gambar 3. Foto docu ke git**
+
+> **Keterangan:** Menghubungkan docusaurus ke github 
+
+<Gambar job="devops" file="collab.png" />
+
+**Gambar 4. Foto Collab**
+
+> **Keterangan:** Mengkolabbolator ke teman perjob
+
+<Gambar job="devops" file="folder perjob.png" />
+
+**Gambar 5. Foto Folder**
+
+> **Keterangan:** Bikin folder per job masing masing 
+
+<Gambar job="devops" file="trello.png" />
+
+**Gambar 6. Foto trello**
+
+> **Keterangan:** Bikin kanban/ trello
+
 <Gambar job="devops" file="configure render.png" />
 
-**Gambar 6. File .env.example**
+**Gambar 7. Foto Render**
 
-> **Keterangan:** File .env.example berisi nama variabel dengan nilai contoh. Secret tidak ditulis di repository.
-
-<Gambar job="devops" file="p12-dockerfile.png" />
-
-**Gambar 7. Dockerfile**
-
-> **Keterangan:** Dockerfile untuk mengemas aplikasi agar dapat dijalankan secara konsisten.
-
-<Gambar job="devops" file="p12-docker-ps.png" />
-
-**Gambar 8. Container berjalan**
-
-> **Keterangan:** Container aplikasi berjalan, dibuktikan dengan perintah docker ps.
-
-<Gambar job="devops" file="p12-health.png" />
-
-**Gambar 9. Response /health**
-
-> **Keterangan:** Response endpoint /health dari aplikasi yang berjalan di container.
-
-**Gambar 10. Workflow CI berhasil**
-
-> **Keterangan:** Workflow CI di GitHub Actions berhasil menjalankan install, test atau lint, dan build.
-
-<Gambar job="devops" file="p13-backend-health.png" />
-
-**Gambar 11. Backend online**
-
-> **Keterangan:** Backend online di platform cloud dan /health dapat diakses lewat URL publik.
-
-<Gambar job="devops" file="p13-frontend-online.png" />
-
-**Gambar 12. Frontend online**
-
-> **Keterangan:** Frontend dapat dibuka lewat URL publik.
+> **Keterangan:** Membuat/ mengakses github dengan Render
 
 <Gambar job="devops" file="p13-core-flow.png" />
 

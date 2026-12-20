@@ -112,10 +112,10 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Setelan cepat',
+            title: 'Di Rubah oleh',
             items: [
               {
-                label: 'Dalan pintas',
+                label: 'barest/ 2411045',
                 to: '/docs/intro',
               },
             ],
@@ -137,7 +137,7 @@ const config = {
             title: 'Lainnya',
             items: [
               {
-                label: 'Blog',
+                label: 'Pembuat asli',
                 to: '/blog',
               },
               {
