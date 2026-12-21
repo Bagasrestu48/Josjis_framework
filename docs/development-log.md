@@ -6,7 +6,7 @@ sidebar_position: 3
 
 import Gambar from './index.js';
 
-# Dokemntasi job kelompok
+# Dokementasi job kelompok
 
 Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
@@ -114,9 +114,9 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 <Gambar job="devops" file="p13-core-flow.png" />
 
-**Gambar 13. Core flow online**
+**Gambar 8. Foto tampilan baru**
 
-> **Keterangan:** Fitur utama berjalan di environment online: frontend, backend, dan database saling terhubung.
+> **Keterangan:** Merubah dan mengedit tampilan dan lain-lainya.
 
 <Gambar job="devops" file="p13-render-log.png" />
 
