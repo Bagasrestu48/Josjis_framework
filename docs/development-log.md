@@ -16,19 +16,37 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 **Penanggung jawab:** Selfana
 
-<Gambar job="frontend" file="fe-beranda.png" />
+<Gambar job="frontend" file="localhost_5173_.png" />
 
 **Gambar 1. Halaman beranda**
 
 > **Keterangan:** Tampilan halaman beranda TAPAKE yang menampilkan informasi umum dan kategori produk.
 
-<Gambar job="frontend" file="fe-daftar-produk.png" />
+<Gambar job="frontend" file="localhost_5173_admin_dashboard.png" />
 
 **Gambar 2. Halaman daftar produk**
 
 > **Keterangan:** Daftar produk sepatu beserta foto, nama, dan harga.
 
-<Gambar job="frontend" file="fe-detail-produk.png" />
+<Gambar job="frontend" file="localhost_5173_katalog.png" />
+
+**Gambar 3. Halaman detail produk**
+
+> **Keterangan:** Detail produk: foto, nama, harga, ukuran, warna, dan deskripsi.
+
+<Gambar job="frontend" file="localhost_5173_kontak(1).png" />
+
+**Gambar 3. Halaman detail produk**
+
+> **Keterangan:** Detail produk: foto, nama, harga, ukuran, warna, dan deskripsi.
+
+<Gambar job="frontend" file="localhost_5173_login(1).png" />
+
+**Gambar 3. Halaman detail produk**
+
+> **Keterangan:** Detail produk: foto, nama, harga, ukuran, warna, dan deskripsi.
+
+<Gambar job="frontend" file="localhost_5173_tentang-kami.png" />
 
 **Gambar 3. Halaman detail produk**
 
@@ -46,7 +64,7 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 **Penanggung jawab:** Desta 
 
-<Gambar job="backend" file="be-api-produk.png" />
+<Gambar job="backend" file="01_Inisialisasi_Express.png" />
 
 **Gambar 4. Response API daftar produk**
 
