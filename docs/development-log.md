@@ -111,7 +111,7 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 > **Keterangan:** Menunjukkan format repons JSON yang dikirimkan backend setelah berhasil mengambil data sepatu.
 
-<Gambar job="backend" file="06C_GET_Data_Sepatu_Responese.png" />
+<Gambar job="backend" file="06C_GET_Data_Sepatu_Response.png" />
 
 **Gambar 7. GET Detail Sepatu**
 
@@ -147,7 +147,7 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 > **Keterangan:** Menunjukkan respons backend setelah proses pembaruan data sepatu berhasil dilakukan.
 
-<Gambar job="backend" file="09C_PUT_Update_Sepatu_Response.png" />
+<Gambar job="backend" file="09C_PUT_Update_Sepatu_Respons.png" />
 
 **Gambar 10. DELETE Data Sepatu**
 
@@ -237,7 +237,7 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 > **Keterangan:** Menunjukkan pengujian pengambilan seluruh data sepatu melalui Postman dan respons dari data backend.
 
-<Gambar job="backend" file="24_GET_Semua_Data_Sepatu_Request_Respomse.png" />
+<Gambar job="backend" file="24_GET_Semua_Data_Sepatu_Request_Response.png" />
 
 **Gambar 25. POST Tambah Data Sepatu Request Response**
 
@@ -255,25 +255,25 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 > **Keterangan:** 27	DELETE Data Sepatu Request Response	Menunjukkan pengujian penghapusan data sepatu berdasarkan ID melalui Postman.
 
-<Gambar job="backend" file="27_DELETE_Data_Sepatu_Request_Respone.png" />
+<Gambar job="backend" file="27_DELETE_Data_Sepatu_Request_Response.png" />
 
 **Gambar 28. GET Semua Data Supplier Request Response**
 
 > **Keterangan:** Menunjukkan pengujian pengambilan seluruh data supplier dan respons yang diberikan backend.
 
-<Gambar job="backend" file="28_GET_Semua_Data_Supplier_Request_Respone.png" />
+<Gambar job="backend" file="28_GET_Semua_Data_Supplier_Request_Response.png" />
 
 **Gambar 29. POST Tambah Data Supplier Request Response**
 
 > **Keterangan:** 29	POST Tambah Data Supplier Request Response	Menunjukkan pengujian penambahan data supplier baru melalui Postman.
 
-<Gambar job="backend" file="29_POST_Tambah_Data_Supplier_Request_Respone.png" />
+<Gambar job="backend" file="29_POST_Tambah_Data_Supplier_Request_Response.png" />
 
 **Gambar 30. PUT Update Data Supplier Request Response**
 
 > **Keterangan:** Menunjukkan pengujian pembaruan data supplier berdasarkan ID melalui Postman
 
-<Gambar job="backend" file="30_PUT_Update_Data_Supplier_Request_Respone.png" />
+<Gambar job="backend" file="30_PUT_Update_Data_Supplier_Request_Response.png" />
 
 **Gambar 31A. DELETE Supplier Conflict**
 
@@ -396,17 +396,11 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 > **Keterangan:** Membuat/ mengakses github dengan Render
 
-<Gambar job="devops" file="p13-core-flow.png" />
+<Gambar job="devops" file="edit docusaurus.png" />
 
-**Gambar 8. Foto tampilan baru**
+**Gambar 8. Foto edit bawaan docusaurus**
 
-> **Keterangan:** Merubah dan mengedit tampilan dan lain-lainya.
-
-<Gambar job="devops" file="p13-render-log.png" />
-
-**Gambar 14. Log backend**
-
-> **Keterangan:** Log backend yang dapat dibaca di dashboard platform.
+> **Keterangan:** mengedit bawaan docusaurus untuk jadi wadah laporan dokumentasi.
 
 ### Kendala dan solusi
 
@@ -472,43 +466,43 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 **Penanggung jawab:** Nanda 
 
-<Gambar job="database" file="colour-pallate.png" />
+<Gambar job="ui_ux" file="colour-pallate.png" />
 
 **Gambar 18. colour pallate**
 
 > **Keterangan:** Ada 7 macam warna yang digunakan dalam web, yang  terdiri dari warna green forest sebagai warna utama lalu lime untuk warna tombol off white, white, soft sage, charchoal,border gray
 
-<Gambar job="database" file="typhografi.png" />
+<Gambar job="ui_ux" file="typhografi.png" />
 
 **Gambar 19. typografi**
 
 > **Keterangan:** berbaagai jenis kalimat yang terdapat untuk web menggunakan inter dengan bberbagai jenis tipe bold dan ukuran yang berbeda 
 
-<Gambar job="database" file="ui.png" />
+<Gambar job="ui_ux" file="ui.png" />
 
 **Gambar 19. user interface **
 
 > **Keterangan:** desain yang sudah dilengkapi dengan warna dan gambar agar terllihat lebih menarik 
 
-<Gambar job="database" file="wireframe.png" />
+<Gambar job="ui_ux" file="wireframe.png" />
 
 **Gambar 19. wireframe **
 
 > **Keterangan:** desain yang masih kosong bellum terdapat colour pallate dan typografi masih desain dasar
 
-<Gambar job="database" file="Admin flow.png" />
+<Gambar job="ui_ux" file="Admin flow.png" />
 
 **Gambar 20. admin flow**
 
 > **Keterangan:** hasik dari protoype halaman admin
 
-<Gambar job="database" file="Prototype.png" />
+<Gambar job="ui_ux" file="Prototype.png" />
 
 **Gambar 21. prototype**
 
 > **Keterangan:** alur yang menguhubungkan antar halaman menggunakan garis garis
 
-<Gambar job="database" file="Visitor flow.png" />
+<Gambar job="ui_ux" file="Visitor flow.png" />
 
 **Gambar 22. visitor flow**
 
