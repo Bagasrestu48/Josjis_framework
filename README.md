@@ -1,6 +1,6 @@
-# Website
+# TAPAKE - Sistem Informasi Toko Sepatu
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Dokumentasi project tim Josjis Framework.
 
 ### Installation
 
