@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Ambil kode dan siapkan Node.js
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # 2. Pasang library dan cek salah ketik
+      - name: Install dependency
+        run: npm ci
+      - name: Cek sintaks
+        run: node --check index.js
+
+      # 3. Kemas jadi image
+      - name: Build Docker image
+        run: docker build -t tapake-backend .
+
+      # 4. Nyalakan dan cek health
+      - name: Jalankan container dan cek health
+        run: |
+          docker run -d --name tapake -p 3000:3000 -e PORT=3000 -e JWT_SECRET=hanya_untuk_ci tapake-backend
+          sleep 5
+          docker ps
+          curl --fail http://localhost:3000/health
+          docker logs tapake
