@@ -735,6 +735,17 @@ app.delete('/api/admin/supplier/:id', adminOnly, wrap(async (req, res) => {
     }
 }));
 
+// ======================================
+// HEALTH CHECK
+// ======================================
+
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'ok',
+        message: 'Backend TAPAKE is running'
+    });
+});
+
 // =====================================================
 // 404 & ERROR HANDLER
 // =====================================================
