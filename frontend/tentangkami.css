@@ -1,0 +1,400 @@
+.about-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f9f9f9;
+  color: #183D32;
+  font-family: Arial, sans-serif;
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+.about-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 40px 48px;
+}
+
+.about-breadcrumb {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 42px;
+  font-size: 12px;
+  color: #53564f;
+}
+
+.about-breadcrumb a {
+  color: #183D32;
+  text-decoration: none;
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.about-intro {
+  max-width: 540px;
+}
+
+.about-label {
+  display: inline-block;
+  margin-bottom: 22px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #183D32;
+}
+
+.about-intro h1 {
+  margin: 0 0 20px;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.about-intro p {
+  margin: 16px 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #53564f;
+}
+
+.about-intro .about-lead {
+  font-size: 15px;
+  color: #183D32;
+}
+
+.about-hero-image {
+  width: 100%;
+  height: 340px;
+  overflow: hidden;
+  background: #e1e0d8;
+}
+
+.about-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(75%);
+}
+
+/* KATEGORI UTAMA */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  margin-bottom: 38px;
+  background-color: #183D32;
+  color: #FFFFFF;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-item strong {
+  color: #FFFFFF;
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.stat-item h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #FFFFFF;
+}
+
+.stat-item p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+/* PRINSIP TAPAKE */
+.about-principles {
+  margin-bottom: 42px;
+}
+
+.about-principles > h2,
+.about-brands h2 {
+  margin: 0 0 20px;
+  font-size: 25px;
+}
+
+.principle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.principle-card {
+  min-height: 165px;
+  padding: 22px 20px;
+  border: 1px solid #e4e4dc;
+  background: #FFFFFF;
+}
+
+.principle-card > span {
+  font-size: 10px;
+  color: #183D32;
+}
+
+.principle-card h3 {
+  margin: 26px 0 12px;
+  font-size: 17px;
+}
+
+.principle-card p {
+  margin: 0;
+  color: #53564f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* REFERENSI MEREK */
+.about-brands {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 28px;
+  align-items: center;
+  margin: 44px 0 36px;
+}
+
+.about-brands h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.brands-description p {
+  margin: 0;
+  max-width: 330px;
+  color: #53564f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.brand-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  text-align: center;
+}
+
+.brand-list span {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* TRANSPARAN TENTANG PERAN KAMI */
+.about-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  margin-bottom: 38px;
+  background-color: #183D32;
+  color: #FFFFFF;
+}
+
+.notice-icon {
+  font-size: 19px;
+  color: #FFFFFF;
+}
+
+.about-notice h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #FFFFFF;
+}
+
+.about-notice p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* PUNYA PERTANYAAN ATAU MASUKAN */
+.about-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 26px;
+  background-color: #183D32;
+  color: #FFFFFF;
+}
+
+.about-contact h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #FFFFFF;
+}
+
+.about-contact p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 13px;
+}
+
+.contact-button {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 16px;
+  border: 1px solid lime;
+  background: lime;
+  color: #242824;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.contact-button:hover {
+  background: #E8EDE8;
+}
+
+/* FOOTER / REFERENSI SEPATU */
+.about-footer {
+  display: grid;
+  grid-template-columns: 1.7fr 0.7fr 0.7fr 0.8fr;
+  gap: 38px;
+  padding: 42px max(40px, calc((100% - 1160px) / 2));
+  background-color: #183D32;
+  color: #FFFFFF;
+}
+
+.footer-brand h2 {
+  margin: 0 0 18px;
+  color: #FFFFFF;
+  font-size: 25px;
+}
+
+.footer-brand p,
+.footer-column p {
+  max-width: 280px;
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-column h3 {
+  margin: 0 0 4px;
+  color: #FFFFFF;
+  font-size: 10px;
+}
+
+.footer-column a {
+  color: #FFFFFF;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 24px;
+  margin-top: 8px;
+  border-top: 1px solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: 10px;
+}
+
+/* TAMPILAN TABLET DAN HP */
+@media (max-width: 768px) {
+  .about-main {
+    padding: 22px 20px 32px;
+  }
+
+  .about-breadcrumb {
+    margin-bottom: 28px;
+  }
+
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-hero-image {
+    height: 280px;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .principle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-brands {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .about-contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    padding: 32px 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-intro h1 {
+    font-size: 36px;
+  }
+
+  .about-contact h2 {
+    font-size: 21px;
+  }
+
+  .about-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}

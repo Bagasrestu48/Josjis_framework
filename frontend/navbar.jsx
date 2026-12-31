@@ -14,7 +14,11 @@ function Navbar() {
         <Link to="/katalog">Katalog</Link>
         <Link to="/tentang-kami">Tentang Kami</Link>
         <Link to="/kontak">Kontak</Link>
+        
       </nav>
+       <Link to="/login" className="nav-login">
+    Login
+  </Link>
     </header>
   );
 }
