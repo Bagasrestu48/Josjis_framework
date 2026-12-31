@@ -1,0 +1,275 @@
+/* =================================
+   HALAMAN KONTAK TAPAKE
+================================= */
+
+.kontak-page {
+  background-color: #F4F5F0;
+  color: #1a1a1a;
+  padding: 40px 8%;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* =================================
+   HEADER SECTION
+================================= */
+
+.kontak-header-section {
+  margin-bottom: 50px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: #666;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: #666;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: #183D32;
+}
+
+.sub-tag {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #183D32;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.kontak-header-section h1 {
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.kontak-header-section p {
+  font-size: 15px;
+  color: #555;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.kontak-main-container {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 80px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =================================
+   INFORMASI KONTAK FULL WIDTH
+================================= */
+
+.kontak-info-box {
+  background-color: #183D32;
+  color: #FFFFFF;
+
+  width: 100%;
+  max-width: none;
+  min-height: 320px;
+
+  padding: 45px;
+  border-radius: 4px;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 50px;
+  row-gap: 20px;
+}
+
+.kontak-info-box h2 {
+  font-size: 26px;
+  margin: 0 0 15px;
+  color: #FFFFFF;
+  grid-column: 1 / -1;
+}
+
+/* Informasi Kontak */
+
+.info-group {
+  margin: 0;
+  padding: 15px 0;
+}
+
+.info-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #C8D5CE;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.info-value {
+  font-size: 16px;
+  font-weight: 500;
+  display: block;
+  color: #FFFFFF;
+  line-height: 1.6;
+}
+
+.info-desc {
+  font-size: 13px;
+  color: #E0E8E3;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+
+/* Catatan Informasi */
+
+.footer-note {
+  font-size: 13px;
+  color: #E0E8E3;
+  margin: 15px 0 0;
+  line-height: 1.8;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 25px;
+
+  grid-column: 1 / -1;
+}
+
+/* =================================
+   FAQ SECTION
+================================= */
+
+.faq-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  border-top: 1px solid #D9DDD7;
+  padding-top: 60px;
+}
+
+.faq-sub {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #183D32;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.faq-title-col h3 {
+  font-size: 28px;
+  color: #111;
+  margin-top: 0;
+  line-height: 1.3;
+}
+
+.faq-list-col {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.faq-item {
+  margin-bottom: 30px;
+}
+
+.faq-item h4 {
+  font-size: 16px;
+  color: #111;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.faq-item p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin-top: 0;
+}
+
+/* =================================
+   RESPONSIVE TABLET
+================================= */
+
+@media (max-width: 900px) {
+  .faq-section {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .kontak-info-box {
+    padding: 35px;
+    column-gap: 30px;
+  }
+}
+
+/* =================================
+   RESPONSIVE HP
+================================= */
+
+@media (max-width: 600px) {
+  .kontak-page {
+    padding: 28px 20px;
+  }
+
+  .kontak-header-section {
+    margin-bottom: 35px;
+  }
+
+  .kontak-header-section h1 {
+    font-size: 30px;
+  }
+
+  .kontak-header-section p {
+    font-size: 14px;
+  }
+
+  .kontak-info-box {
+    grid-template-columns: 1fr;
+    padding: 25px;
+    row-gap: 5px;
+  }
+
+  .kontak-info-box h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .info-group {
+    padding: 12px 0;
+  }
+
+  .info-value {
+    font-size: 14px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    padding-top: 20px;
+  }
+
+  .faq-section {
+    padding-top: 36px;
+    gap: 20px;
+  }
+
+  .faq-title-col h3 {
+    font-size: 24px;
+  }
+
+  .faq-item h4 {
+    font-size: 15px;
+  }
+
+  .faq-item p {
+    font-size: 13px;
+  }
+}
