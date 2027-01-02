@@ -297,7 +297,7 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 > **Keterangan:** Menunjukkan pengujian akses endpoint supplier tanpa menyertakan token JWT sehingga akses ditolak.
 
-<Gambar job="33_NEGATIVE_GET_Supplier_Tanpa_Token_JWT.png" />
+<Gambar job="backend" file="33_NEGATIVE_GET_Supplier_Tanpa_Token_JWT.png" />
 
 **Gambar 34. Negative GET Supplier Token JWT Tidak Valid**
 
@@ -352,61 +352,179 @@ Laporan dokumentasi pengerjaan proyek TAPAKE per job.
 
 ## DevOps
 
-**Penanggung jawab:** Bagas 
+**Penanggung jawab:** Bagas
 
 <Gambar job="devops" file="instalasi tools.png" />
 
-**Gambar 1. Foto Instalasi tools**
+**Gambar 1. Instalasi tools**
 
-> **Keterangan:** Menginstall node js, git, dan docusaurus
+> **Keterangan:** Menginstal Node.js, Git, dan Docusaurus.
 
 <Gambar job="devops" file="repo.png" />
 
-**Gambar 2. Foto repository**
+**Gambar 2. Repository GitHub**
 
-> **Keterangan:** Bikin repository di github 
+> **Keterangan:** Membuat repository proyek di GitHub.
 
 <Gambar job="devops" file="docu ke github.png" />
 
-**Gambar 3. Foto docu ke git**
+**Gambar 3. Docusaurus ke GitHub**
 
-> **Keterangan:** Menghubungkan docusaurus ke github 
+> **Keterangan:** Menghubungkan proyek Docusaurus ke repository GitHub.
 
 <Gambar job="devops" file="collab.png" />
 
-**Gambar 4. Foto Collab**
+**Gambar 4. Kolaborasi tim**
 
-> **Keterangan:** Mengkolabbolator ke teman perjob
+> **Keterangan:** Menambahkan anggota tiap job sebagai collaborator di repository.
 
 <Gambar job="devops" file="folder perjob.png" />
 
-**Gambar 5. Foto Folder**
+**Gambar 5. Folder per job**
 
-> **Keterangan:** Bikin folder per job masing masing 
+> **Keterangan:** Membuat folder untuk masing-masing job.
 
 <Gambar job="devops" file="trello.png" />
 
-**Gambar 6. Foto trello**
+**Gambar 6. Kanban Trello**
 
-> **Keterangan:** Bikin kanban/ trello
+> **Keterangan:** Membuat papan Kanban di Trello untuk memantau tugas tim.
 
 <Gambar job="devops" file="configure render.png" />
 
-**Gambar 7. Foto Render**
+**Gambar 7. Akses GitHub ke Render**
 
-> **Keterangan:** Membuat/ mengakses github dengan Render
+> **Keterangan:** Memberi Render akses ke repository GitHub.
 
 <Gambar job="devops" file="edit docusaurus.png" />
 
-**Gambar 8. Foto edit bawaan docusaurus**
+**Gambar 8. Penyesuaian Docusaurus**
 
-> **Keterangan:** mengedit bawaan docusaurus untuk jadi wadah laporan dokumentasi.
+> **Keterangan:** Mengubah tampilan bawaan Docusaurus menjadi wadah dokumentasi.
+
+<Gambar job="devops" file="devops-health-kode.png" />
+
+**Gambar 9. Kode endpoint /health**
+
+> **Keterangan:** Endpoint GET /health pada backend untuk mengecek server berjalan.
+
+<Gambar job="devops" file="devops-dockerfile.png" />
+
+**Gambar 10. Dockerfile**
+
+> **Keterangan:** Dockerfile berisi langkah mengemas backend menggunakan Node.js 24.
+
+<Gambar job="devops" file="devops-dockerignore.png" />
+
+**Gambar 11. File .dockerignore**
+
+> **Keterangan:** Mengecualikan node_modules dan .env dari image Docker.
+
+<Gambar job="devops" file="devops-docker-desktop.png" />
+
+**Gambar 13. Docker Desktop**
+
+> **Keterangan:** Docker Desktop terpasang dan dijalankan.
+
+<Gambar job="devops" file="devops-docker-ps.png" />
+
+**Gambar 15. Container berjalan**
+
+> **Keterangan:** Hasil docker ps menunjukkan container backend berjalan.
+
+<Gambar job="devops" file="devops-docker-log.png" />
+
+**Gambar 16. Log container**
+
+> **Keterangan:** Log aplikasi dari container backend.
+
+<Gambar job="devops" file="devops-health-lokal.png" />
+
+**Gambar 17. Health check lokal**
+
+> **Keterangan:** Endpoint /health merespons status ok di localhost.
+
+<Gambar job="devops" file="devops-ci-yml.png" />
+
+**Gambar 18. Workflow CI**
+
+> **Keterangan:** File ci.yml untuk pengecekan otomatis setiap push ke branch master.
+
+<Gambar job="devops" file="devops-actions.png" />
+
+**Gambar 19. Hasil GitHub Actions**
+
+> **Keterangan:** Workflow CI berhasil dijalankan.
+
+<Gambar job="devops" file="devops-supabase.png" />
+
+**Gambar 20. Project Supabase**
+
+> **Keterangan:** Membuat database PostgreSQL online di region Singapore.
+
+<Gambar job="devops" file="devops-supabase-tabel.png" />
+
+**Gambar 21. Tabel database**
+
+> **Keterangan:** Tabel supplier, sepatu, dan admin_tapake di Supabase.
+
+<Gambar job="devops" file="devops-render-kartu.png" />
+
+**Gambar 22. Kendala Render**
+
+> **Keterangan:** Render meminta kartu kredit, sehingga deployment dipindah ke Vercel.
+
+<Gambar job="devops" file="devops-vercel-backend.png" />
+
+**Gambar 23. Deploy backend**
+
+> **Keterangan:** Backend berhasil di-deploy ke Vercel.
+
+<Gambar job="devops" file="devops-health-online.png" />
+
+**Gambar 24. Health check online**
+
+> **Keterangan:** Endpoint /health dapat diakses secara publik.
+
+<Gambar job="devops" file="devops-api-sepatu.png" />
+
+**Gambar 25. Koneksi database**
+
+> **Keterangan:** Endpoint /api/sepatu menampilkan total 48 sepatu dari database.
+
+<Gambar job="devops" file="devops-vercel-frontend.png" />
+
+**Gambar 26. Deploy frontend**
+
+> **Keterangan:** Frontend berhasil di-deploy ke Vercel.
+
+<Gambar job="devops" file="devops-katalog.png" />
+
+**Gambar 27. Katalog online**
+
+> **Keterangan:** Katalog menampilkan data dan foto sepatu dari server.
+
+<Gambar job="devops" file="devops-login-error.png" />
+
+**Gambar 28. Log error login**
+
+> **Keterangan:** Log menunjukkan format JWT_EXPIRES_IN yang salah.
+
+<Gambar job="devops" file="devops-login-berhasil.png" />
+
+**Gambar 29. Login admin berhasil**
+
+> **Keterangan:** Dashboard admin tampil setelah konfigurasi diperbaiki.
 
 ### Kendala dan solusi
 
 | Kendala | Solusi |
 |---|---|
-| Tulis kendala, atau Tidak ada | Tulis cara mengatasinya |
+| Unduhan WSL gagal | Memasang WSL dari file .msi |
+| Render meminta kartu kredit | Memakai Vercel |
+| Build frontend gagal | Menyusun file ke folder src dan mengambil file login |
+| Foto sepatu tidak muncul | Menaruh foto di folder public dan menyesuaikan nama di database |
+| Login admin error | Memperbaiki JWT_EXPIRES_IN menjadi 1h |
 
 ---
 
